@@ -13,6 +13,8 @@ public class WordleDictionary {
     private final List<String> words;
     private final Random random = new Random();
 
+    public static final int WORD_LENGTH = 5;
+
     public WordleDictionary(List<String> words) {
         this.words = words;
     }

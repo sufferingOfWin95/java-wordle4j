@@ -22,7 +22,7 @@ public class WordleDictionaryLoader {
             String line;
             while ((line = br.readLine()) != null) {
                 String word = WordleDictionary.normalize(line);        // trim + нижний регистр + ё→е
-                if (word.length() == 5 && word.matches("[а-я]+")){                  // 5 букв И только русские буквы
+                if (word.length() == WordleDictionary.WORD_LENGTH && word.matches("[а-я]+")){                  // 5 букв И только русские буквы
                     words.add(word);
                 }
             }
