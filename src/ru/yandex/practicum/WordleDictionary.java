@@ -23,7 +23,7 @@ public class WordleDictionary {
         return words.size();
     }
 
-    public  boolean contains(String word) {
+    public boolean contains(String word) {
         return words.contains(word);
     }
 
@@ -36,7 +36,37 @@ public class WordleDictionary {
         return words;
     }
 
-    public static  String normalize(String word) {
+    public static String normalize(String word) {
         return word.trim().toLowerCase().replace("ё", "е");
+    }
+
+    public static String compare(String guess, String answer) {
+        int len = WordleDictionary.WORD_LENGTH;
+        StringBuilder result = new StringBuilder("-".repeat(len)); // сразу "-----"
+        boolean[] used = new boolean[len];                          // все false
+
+        // 1-й проход: только плюсы
+        for (int i = 0; i < len; i++) {
+            if (answer.charAt(i) == guess.charAt(i)) {
+                result.setCharAt(i, '+');
+                used[i] = true;
+            }
+        }
+
+        // 2-й проход: стрелки
+        for (int i = 0; i < len; i++) {
+            if (result.charAt(i) == '+') {
+                continue;                    // эта позиция уже готова
+            }
+            char letter = guess.charAt(i);
+            for (int j = 0; j < len; j++) {  // ищем такую же букву в ответе
+                if (answer.charAt(j) == letter && !used[j]) {            // буква совпала И она ещё не потрачена
+                    result.setCharAt(i, '^');
+                    used[j] = true;
+                    break;                   // нашли — дальше не ищем
+                }
+            }
+        }
+        return result.toString();
     }
 }

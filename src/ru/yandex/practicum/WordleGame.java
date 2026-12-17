@@ -1,6 +1,12 @@
 package ru.yandex.practicum;
 
+import javax.swing.*;
 import java.io.PrintWriter;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.Random;
 
 /*
 в этом классе хранится словарь и состояние игры
@@ -28,11 +34,14 @@ public class WordleGame {
 
     private boolean won = false;
 
+    private List<String> candidates;
+
+    private final Random random = new Random();
+
+    private final Set<String> suggested = new HashSet<>();
+
     public WordleGame(WordleDictionary dictionary, PrintWriter log) {
-        this.dictionary = dictionary;
-        this.answer = dictionary.getRandomWord();
-        this.steps = MAX_STEPS;
-        this.log = log;
+        this(dictionary, dictionary.getRandomWord(), log);
     }
 
     public  WordleGame(WordleDictionary dictionary, String answer, PrintWriter log) {
@@ -40,36 +49,11 @@ public class WordleGame {
         this.dictionary = dictionary;
         this.steps = MAX_STEPS;
         this.log = log;
+        this.candidates = new ArrayList<>(dictionary.getWords());
     }
 
     public String checkWord(String guess) {
-        int len = WordleDictionary.WORD_LENGTH;
-        StringBuilder result = new StringBuilder("-".repeat(len)); // сразу "-----"
-        boolean[] used = new boolean[len];                          // все false
-
-        // 1-й проход: только плюсы
-        for (int i = 0; i < len; i++) {
-            if (answer.charAt(i) == guess.charAt(i)) {
-                result.setCharAt(i, '+');
-                used[i] = true;
-            }
-        }
-
-        // 2-й проход: стрелки
-        for (int i = 0; i < len; i++) {
-            if (result.charAt(i) == '+') {
-                continue;                    // эта позиция уже готова
-            }
-            char letter = guess.charAt(i);
-            for (int j = 0; j < len; j++) {  // ищем такую же букву в ответе
-                if (answer.charAt(j) == letter && !used[j]) {            // буква совпала И она ещё не потрачена
-                    result.setCharAt(i, '^');
-                    used[j] = true;
-                    break;                   // нашли — дальше не ищем
-                }
-            }
-        }
-        return result.toString();
+        return WordleDictionary.compare(guess, answer);
     }
 
     public String makeMove(String input) throws WordleGameException {
@@ -91,7 +75,28 @@ public class WordleGame {
         }
 
         String hint = checkWord(word);
+
+        List<String> filtered = new ArrayList<>();
+        for (String candidate : candidates) {
+            if (WordleDictionary.compare(word, candidate).equals(hint)) {                         // compare(word, candidate) даёт такой же hint
+                filtered.add(candidate);
+            }
+        }
+        candidates = filtered;
+        log.println("Кандидатов осталось: " + candidates.size());
+
         log.println("Ход: " + word + " -> " + hint + ", осталось попыток: " + steps);
+        return hint;
+    }
+
+    public String getHint() {
+        List<String> fresh = new ArrayList<>();
+        for (String c : candidates) {
+            if (!suggested.contains(c)) fresh.add(c);          // ещё не подсказывали
+        }
+        List<String> pool = fresh.isEmpty() ? candidates : fresh;  // если всё уже было — разрешаем повтор
+        String hint = pool.get(random.nextInt(pool.size()));
+        suggested.add(hint);
         return hint;
     }
 

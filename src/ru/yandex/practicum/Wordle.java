@@ -31,6 +31,10 @@ public class Wordle {
                 while (!game.isOver()) {
                     System.out.print("> ");
                     String input = scanner.nextLine();
+                    if (input.isBlank()) {
+                        input = game.getHint();
+                        System.out.println(input);
+                    }
                     try {
                         String hint = game.makeMove(input);                 // сделать ход
                         System.out.println("> " + hint);
