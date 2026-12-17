@@ -3,6 +3,7 @@ package ru.yandex.practicum;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -15,7 +16,14 @@ import java.util.Set;
     на выходе должен быть класс WordleDictionary
  */
 public class WordleDictionaryLoader {
-    public WordleDictionary load(String fileName) throws IOException {
+
+    private final PrintWriter log;
+
+    public WordleDictionaryLoader(PrintWriter log) {
+        this.log = log;
+    }
+
+    public WordleDictionary load(String fileName) throws IOException, WordleProgramException {
         Set<String> words = new LinkedHashSet<>();
         try (BufferedReader br = new BufferedReader(
                 new FileReader(fileName, StandardCharsets.UTF_8))) {
@@ -26,6 +34,11 @@ public class WordleDictionaryLoader {
                     words.add(word);
                 }
             }
+        }
+
+        log.println("Прочитан файл " + fileName + ", подходящих слов: " + words.size());
+        if (words.isEmpty()) {
+            throw new WordleProgramException("Словарь пуст: " + fileName);
         }
         return new WordleDictionary(new ArrayList<>(words));
     }

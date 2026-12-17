@@ -1,5 +1,7 @@
 package ru.yandex.practicum;
 
+import java.io.PrintWriter;
+
 /*
 в этом классе хранится словарь и состояние игры
     текущий шаг
@@ -14,6 +16,8 @@ package ru.yandex.practicum;
  */
 public class WordleGame {
 
+    private final PrintWriter log;
+
     private String answer;
 
     private int steps;
@@ -24,16 +28,18 @@ public class WordleGame {
 
     private boolean won = false;
 
-    public WordleGame(WordleDictionary dictionary) {
+    public WordleGame(WordleDictionary dictionary, PrintWriter log) {
         this.dictionary = dictionary;
         this.answer = dictionary.getRandomWord();
         this.steps = MAX_STEPS;
+        this.log = log;
     }
 
-    public  WordleGame(WordleDictionary dictionary, String answer) {
+    public  WordleGame(WordleDictionary dictionary, String answer, PrintWriter log) {
         this.answer = answer;
         this.dictionary = dictionary;
         this.steps = MAX_STEPS;
+        this.log = log;
     }
 
     public String checkWord(String guess) {
@@ -83,7 +89,10 @@ public class WordleGame {
         if (word.equals(answer)) {                       // угадал
             won = true;
         }
-        return checkWord(word);
+
+        String hint = checkWord(word);
+        log.println("Ход: " + word + " -> " + hint + ", осталось попыток: " + steps);
+        return hint;
     }
 
     public boolean isWon() {

@@ -20,11 +20,11 @@ public class Wordle {
     public static void main(String[] args) {
         try (PrintWriter log = new PrintWriter(new FileWriter("wordle.log", StandardCharsets.UTF_8))) {
             try {
-                WordleDictionaryLoader loader = new WordleDictionaryLoader();
+                WordleDictionaryLoader loader = new WordleDictionaryLoader(log);
                 WordleDictionary dictionary = loader.load("words_ru.txt");
                 log.println("Загружено слов: " + dictionary.size());
 
-                WordleGame game = new WordleGame(dictionary);
+                WordleGame game = new WordleGame(dictionary, log);
                 log.println("Загадано: " + game.getAnswer());
 
                 Scanner scanner = new Scanner(System.in);
