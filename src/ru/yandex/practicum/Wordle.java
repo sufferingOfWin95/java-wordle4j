@@ -1,5 +1,11 @@
 package ru.yandex.practicum;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
+
 /*
 в главном классе нам нужно:
     создать лог-файл (он должен передаваться во все классы)
@@ -12,7 +18,41 @@ package ru.yandex.practicum;
 public class Wordle {
 
     public static void main(String[] args) {
+        try (PrintWriter log = new PrintWriter(new FileWriter("wordle.log", StandardCharsets.UTF_8))) {
+            try {
+                WordleDictionaryLoader loader = new WordleDictionaryLoader();
+                WordleDictionary dictionary = loader.load("words_ru.txt");
+                log.println("Загружено слов: " + dictionary.size());
 
+                WordleGame game = new WordleGame(dictionary);
+                log.println("Загадано: " + game.getAnswer());
+
+                Scanner scanner = new Scanner(System.in);
+                while (!game.isOver()) {
+                    System.out.print("> ");
+                    String input = scanner.nextLine();
+                    try {
+                        String hint = game.makeMove(input);                 // сделать ход
+                        System.out.println("> " + hint);
+                        System.out.println("Осталось попыток: " + game.getSteps());
+                    } catch (WordleGameException e) {
+                        System.out.println(e.getMessage());  // ход не засчитан
+                    }
+                }
+
+                if (game.isWon()) {
+                    System.out.println("Победа!");
+                } else {
+                    System.out.println("Попытки кончились :(");
+                }
+                System.out.println("Загаданное слово: " + game.getAnswer());
+
+            } catch (Exception e) {
+                e.printStackTrace(log);                     // стектрейс в лог, не игроку
+                System.out.println("Что-то пошло не так, подробности в wordle.log");
+            }
+        } catch (IOException e) {
+            System.out.println("Не удалось создать лог-файл");
+        }
     }
-
 }
