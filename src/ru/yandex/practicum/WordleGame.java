@@ -22,6 +22,8 @@ public class WordleGame {
 
     private static final int MAX_STEPS = 6;
 
+    private boolean won = false;
+
     public WordleGame(WordleDictionary dictionary) {
         this.dictionary = dictionary;
         this.answer = dictionary.getRandomWord();
@@ -62,5 +64,41 @@ public class WordleGame {
             }
         }
         return result.toString();
+    }
+
+    public String makeMove(String input) throws WordleGameException {
+        if (isOver()) {
+            throw new IllegalStateException("Игра уже закончена");
+        }
+        String word = WordleDictionary.normalize(input);
+
+        if (word.length() != WordleDictionary.WORD_LENGTH || !word.matches("[а-я]+")) {                       // длина не та ИЛИ не только [а-я]
+            throw new InvalidWordException("Нужно слово из 5 русских букв");
+        }
+        if (!dictionary.contains(word)) {                       // слова нет в словаре
+            throw new WordNotFoundInDictionary("Такого слова нет в словаре");
+        }
+
+        steps--;
+        if (word.equals(answer)) {                       // угадал
+            won = true;
+        }
+        return checkWord(word);
+    }
+
+    public boolean isWon() {
+        return won;
+    }
+
+    public boolean isOver() {
+        return won || steps == 0;
+    }
+
+    public int getSteps() {
+        return steps;
+    }
+
+    public String getAnswer() {
+        return answer;
     }
 }
