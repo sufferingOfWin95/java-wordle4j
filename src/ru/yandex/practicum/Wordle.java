@@ -6,17 +6,7 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
-/*
-в главном классе нам нужно:
-    создать лог-файл (он должен передаваться во все классы)
-    создать загрузчик словарей WordleDictionaryLoader
-    загрузить словарь WordleDictionary с помощью класса WordleDictionaryLoader
-    затем создать игру WordleGame и передать ей словарь
-    вызвать игровой метод в котором в цикле опрашивать пользователя и передавать информацию в игру
-    вывести состояние игры и конечный результат
- */
 public class Wordle {
-
     public static void main(String[] args) {
         try (PrintWriter log = new PrintWriter(new FileWriter("wordle.log", StandardCharsets.UTF_8))) {
             try {
@@ -36,11 +26,11 @@ public class Wordle {
                         System.out.println(input);
                     }
                     try {
-                        String hint = game.makeMove(input);                 // сделать ход
+                        String hint = game.makeMove(input);
                         System.out.println("> " + hint);
                         System.out.println("Осталось попыток: " + game.getSteps());
                     } catch (WordleGameException e) {
-                        System.out.println(e.getMessage());  // ход не засчитан
+                        System.out.println(e.getMessage());
                     }
                 }
 
@@ -52,7 +42,7 @@ public class Wordle {
                 System.out.println("Загаданное слово: " + game.getAnswer());
 
             } catch (Exception e) {
-                e.printStackTrace(log);                     // стектрейс в лог, не игроку
+                e.printStackTrace(log);
                 System.out.println("Что-то пошло не так, подробности в wordle.log");
             }
         } catch (IOException e) {

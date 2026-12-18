@@ -10,7 +10,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class WordleGameTest {
-
     private static WordleDictionary dictionary;
     private static PrintWriter log;
     private WordleGame game;

@@ -3,13 +3,7 @@ package ru.yandex.practicum;
 import java.util.List;
 import java.util.Random;
 
-/*
-этот класс содержит в себе список слов List<String>
-    его методы похожи на методы списка, но учитывают особенности игры
-    также этот класс может содержать рутинные функции по сравнению слов, букв и т.д.
- */
 public class WordleDictionary {
-
     private final List<String> words;
     private final Random random = new Random();
 
@@ -41,11 +35,10 @@ public class WordleDictionary {
     }
 
     public static String compare(String guess, String answer) {
-        int len = WordleDictionary.WORD_LENGTH;
-        StringBuilder result = new StringBuilder("-".repeat(len)); // сразу "-----"
-        boolean[] used = new boolean[len];                          // все false
+        int len = WORD_LENGTH;
+        StringBuilder result = new StringBuilder("-".repeat(len));
+        boolean[] used = new boolean[len];
 
-        // 1-й проход: только плюсы
         for (int i = 0; i < len; i++) {
             if (answer.charAt(i) == guess.charAt(i)) {
                 result.setCharAt(i, '+');
@@ -53,17 +46,16 @@ public class WordleDictionary {
             }
         }
 
-        // 2-й проход: стрелки
         for (int i = 0; i < len; i++) {
             if (result.charAt(i) == '+') {
-                continue;                    // эта позиция уже готова
+                continue;
             }
             char letter = guess.charAt(i);
-            for (int j = 0; j < len; j++) {  // ищем такую же букву в ответе
-                if (answer.charAt(j) == letter && !used[j]) {            // буква совпала И она ещё не потрачена
+            for (int j = 0; j < len; j++) {
+                if (answer.charAt(j) == letter && !used[j]) {
                     result.setCharAt(i, '^');
                     used[j] = true;
-                    break;                   // нашли — дальше не ищем
+                    break;
                 }
             }
         }
