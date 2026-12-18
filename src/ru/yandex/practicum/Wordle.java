@@ -20,6 +20,10 @@ public class Wordle {
                 Scanner scanner = new Scanner(System.in);
                 while (!game.isOver()) {
                     System.out.print("> ");
+                    if (!scanner.hasNextLine()) {
+                        System.out.println("Ввод закрыт");
+                        break;
+                    }
                     String input = scanner.nextLine();
                     if (input.isBlank()) {
                         input = game.getHint();
@@ -36,7 +40,7 @@ public class Wordle {
 
                 if (game.isWon()) {
                     System.out.println("Победа!");
-                } else {
+                } else if (game.isOver()) {
                     System.out.println("Попытки кончились :(");
                 }
                 System.out.println("Загаданное слово: " + game.getAnswer());

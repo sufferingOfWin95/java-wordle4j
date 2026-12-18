@@ -10,7 +10,7 @@ public class WordleDictionary {
     public static final int WORD_LENGTH = 5;
 
     public WordleDictionary(List<String> words) {
-        this.words = words;
+        this.words = List.copyOf(words);
     }
 
     public int size() {

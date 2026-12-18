@@ -2,6 +2,7 @@ package ru.yandex.practicum;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -14,13 +15,16 @@ import static org.junit.jupiter.api.Assertions.*;
 class WordleDictionaryLoaderTest {
     private static WordleDictionaryLoader loader;
 
+    @TempDir
+    Path tempDir;
+
     @BeforeAll
     static void createLoader() {
         loader = new WordleDictionaryLoader(new PrintWriter(System.out, true));
     }
 
     private String createFile(String content) throws IOException {
-        Path file = Files.createTempFile("words", ".txt");
+        Path file = tempDir.resolve("words.txt");
         Files.writeString(file, content, StandardCharsets.UTF_8);
         return file.toString();
     }

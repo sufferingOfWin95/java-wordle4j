@@ -74,4 +74,14 @@ class WordleGameTest {
     void shouldRejectWordWithSpaceInside() {
         assertThrows(InvalidWordException.class, () -> game.makeMove("гер ой"));
     }
+
+    @Test
+    void shouldUseAllMovesForHint() throws WordleGameException {
+        game.makeMove("слово");
+        game.makeMove("гонец");
+
+        String hint = game.getHint();
+
+        assertEquals("герой", hint);
+    }
 }
